@@ -1,5 +1,5 @@
 // A song from songs.js played like an old game console: the tune on a thin
-// pulse wave, the chords as a fast arpeggio on a second pulse, a triangle
+// pulse wave (and, in a song's chorus, a harmony a third over it on a square), the chords as a fast arpeggio on a second pulse, a triangle
 // bass bouncing between the root and its octave, and a noise hi-hat and
 // kick on the beats. score() works out the notes (and is tested); play()
 // plays them through Web Audio.
@@ -10,13 +10,27 @@
   const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
   // Every note of every channel, in beats: { ch, t, dur, midi }.
-  // ch: lead, arp, bass, kick, hat.
+  // ch: lead, harm, arp, bass, kick, hat.
   function score(song) {
     const out = [];
     const mel = C.parseNotes(song.notes), chords = C.parseChords(song.chords);
     // Lead: the tune an octave up (chip leads sit high), a hair short of
     // each next note so repeated notes still tick.
     for (const n of mel) out.push({ ch: 'lead', t: n.t, dur: Math.max(0.1, n.dur - 0.06), midi: n.midi + 12 });
+    // In the chorus, a second voice a third over the tune (the next-but-one
+    // note of the key's major scale), like backing singers.
+    if (song.chorus) {
+      const key = C.midi(song.chorus.key + '4') % 12;
+      const scale = [0, 2, 4, 5, 7, 9, 11].map((i) => (key + i) % 12);
+      for (const n of mel) {
+        if (n.t < song.chorus.from - 1e-6 || n.t >= song.chorus.to - 1e-6) continue;
+        const m = n.midi + 12, deg = scale.indexOf(m % 12);
+        let up;
+        if (deg < 0) up = m + 3; // (off the scale: a minor third)
+        else { up = m + 1; while ((up % 12) !== scale[(deg + 2) % 7]) up++; }
+        out.push({ ch: 'harm', t: n.t, dur: Math.max(0.1, n.dur - 0.06), midi: up });
+      }
+    }
     for (const c of chords) {
       // The chord's notes stacked from its root around C5, in sixteenths.
       const base = 60 + c.root;
@@ -55,7 +69,7 @@
     return noiseBuf;
   }
 
-  const LEVEL = { lead: 0.2, arp: 0.07, bass: 0.26, kick: 0.4, hat: 0.08 };
+  const LEVEL = { lead: 0.2, harm: 0.12, arp: 0.07, bass: 0.26, kick: 0.4, hat: 0.08 };
 
   // Plays the song from `at` (seconds on ctx's clock) into `out`. Returns
   // { length (seconds), stop() }.
@@ -92,9 +106,9 @@
       }
       const o = ctx.createOscillator();
       if (n.ch === 'bass') o.type = 'triangle';
-      else o.setPeriodicWave(pulse(ctx, n.ch === 'lead' ? 0.25 : 0.125));
+      else o.setPeriodicWave(pulse(ctx, n.ch === 'lead' ? 0.25 : n.ch === 'harm' ? 0.5 : 0.125));
       o.frequency.value = hz(n.midi);
-      if (n.ch === 'lead' && n.dur > 0.6) {
+      if ((n.ch === 'lead' || n.ch === 'harm') && n.dur > 0.6) {
         // Long lead notes get the chip's delayed vibrato.
         const v = ctx.createOscillator(), vg = ctx.createGain();
         v.frequency.value = 6;

@@ -275,11 +275,11 @@
     {
       id: 'ooga-booga',
       title: 'Ooga Booga by Boggy',
-      bpm: 112,
+      bpm: 168,
       // A well-known 1968 pop song, still in copyright, under a made-up name
       // (it's a surprise). Notes and timing from a letter-note transcription
       // (pianoletternotes.blogspot.com, 2021), its right hand, in Bb like the
-      // recording, here an octave down in the sung octave: the first verse,
+      // recording, a good bit quicker, an octave down in the sung octave: the first verse,
       // then the chorus twice. Chords picked under the tune by ear from the
       // notes. The verse is "doo", the chorus "oo ga boo ga" and "la".
       notes: `
@@ -292,6 +292,9 @@
         Bb4:2:boo F4:1:la Eb4:.5:la D4:.5:la Eb4:.5:la D4:.5:la C4:1:la Bb3:3:la Bb3:.5:oo
         D4:.5:ga F4:1:boo Bb3:.5:ga D4:.5:oo F4:1:ga Bb3:.5:boo D4:.5:ga F4:2:oo Bb4:2:boo
         F4:1:la Eb4:.5:la D4:.5:la Eb4:.5:la D4:.5:la C4:1:la Bb3:4.5:la`,
+      // The chorus (in beats), where the chiptune adds a harmony a third
+      // over the tune, in the key.
+      chorus: { from: 30.5, to: 64, key: 'Bb' },
       chords: 'Bb:4 F:4 F7:4 Bb:4 Bb7:4 Eb:4 Bb:2 F:2 Bb:4 Bb:4 Gm:4 Eb:2 F:2 Bb:4 Bb:4 Gm:4 Eb:2 F:2 Bb:4',
     },
   ];
