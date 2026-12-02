@@ -4,7 +4,7 @@ Each release's notes on GitHub come from its section here (`.github/workflows/bu
 
 ## [Unreleased]
 
-- The choir can sing **Ooga Booga by Boggy** (Sing together). And somewhere there is a chiptune version of it, swung, with its limping bass and the backing voices’ “la la”. (Hint: say its name in a talk box.)
+- The choir can sing **Ooga Booga by Boggy** (Sing together). And somewhere there is a chiptune version of it, with its own bass line, drums and the voices stacking up. (Hint: say its name in a talk box.)
 - **Model** in a blob's own menu (right-click it) switches the model of that very session, for a session Blaube started, and shows which one it is on. Its face changes at once. The line at the top of the menu says its model too ("Working · Opus 5.5 · high effort"). (What new sessions start on is still under Settings ▸ Claude Code.) Typing `/model ` in the box says which version each short name is ("fable: Fable 5.2 · …").
 - Blaube only asks Claude Code things in officially supported ways now. /status shows the account and MCP servers from Claude Code's official handshake, /cost counts from the session itself, /memory reads the memory files, /btw asks a quick unsaved copy of the session, and an MCP server's Sign in runs Claude Code's own `claude mcp login` (see docs/DEVELOPMENT.md).
 - The beret sits on the head for real: its band follows the head’s outline however the blob is squashed or stretched, and the felt has weight (it squashes flat on a landing, puffs up in a fall, and its overhang flops).

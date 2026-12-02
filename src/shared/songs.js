@@ -275,29 +275,34 @@
     {
       id: 'ooga-booga',
       title: 'Ooga Booga by Boggy',
-      bpm: 168,
-      // A well-known 1968 pop song, still in copyright, under a made-up name
-      // (it's a surprise). Notes and timing from a letter-note transcription
-      // (pianoletternotes.blogspot.com, 2021), its right hand, in A (the page
-      // is in Bb), an octave down in the sung octave: the first verse, then
-      // the chorus twice. It swings: the eighths are thirds of a beat. Chords
-      // fitted under the tune. The verse is "doo", the chorus "oo ga boo ga"
-      // and "la".
+      bpm: 128,
+      // A well-known 1960s rock and roll song, still in copyright, under a
+      // made-up name (it's a surprise). A loop of about 22 seconds: the calls
+      // and answers twice, then the "aah" build, which walks back into the
+      // top. Notes, timing, bass and drums from a MIDI (bitmidi.com/uploads/
+      // 106100.mid: its melody, horn answers, fretless bass and drum kit),
+      // moved down a semitone from D to Db. The calls are "oo ga boo ga", the
+      // answers "doo".
       notes: `
-        C#4:.667:doo C#4:.333:doo C#4:.667:doo C#4:.333:doo C#4:.667:doo C#4:.333:doo B3:.667:doo
-        A3:.333:doo G#3:.667:doo B3:1:doo B3:2:doo D4:1:doo D4:.333:doo D4:.667:doo D4:.333:doo
-        D4:.667:doo D4:.333:doo C#4:.667:doo B3:.333:doo A3:3.667:doo E4:1:doo E4:.333:doo
-        E4:.667:doo E4:.333:doo E4:.667:doo E4:.333:doo D4:.667:doo C#4:.333:doo D4:.667:doo
-        E4:1:doo F#4:1:doo F#4:.333:doo E4:.667:doo D4:.333:doo C#4:.667:doo C#4:.333:doo
-        D4:.667:doo C#4:.333:doo B3:.667:doo D4:.333:doo C#4:.667:doo B3:.333:doo A3:2.667:doo
-        A3:.333:oo C#4:.667:ga E4:1:boo A3:.333:ga C#4:.667:oo E4:1:ga A3:.333:boo C#4:.667:ga
-        E4:2:oo A4:2:boo E4:1:la D4:.333:la C#4:.667:la D4:.333:la C#4:.667:la B3:1:la A3:3:la
-        A3:.333:oo C#4:.667:ga E4:1:boo A3:.333:ga C#4:.667:oo E4:1:ga A3:.333:boo C#4:.667:ga
-        E4:2:oo A4:2:boo E4:1:la D4:.333:la C#4:.667:la D4:.333:la C#4:.667:la B3:1:la A3:4.333:la`,
-      // Where backing voices sing "la" a third over the tune (the chiptune
-      // plays them), in beats, and the key their thirds are in.
-      harmony: { key: 'A', at: [[39.6, 46.5], [55.6, 64]] },
-      chords: 'A:4 E:4 E7:4 A:4 A7:4 D:4 A:2 E:2 A:4 A:4 F#m:4 D:2 E:2 A:4 A:4 F#m:4 D:2 E:2 A:4',
+        F4:1:oo Db4:1:ga Db4:.5:doo Db4:.5:doo Db4:.5:doo Eb4:1:doo Eb4:1.5:doo Gb4:1:ga Gb4:1:oo
+        E4:.5:ga F4:1.5:boo Db4:.5:doo Db4:1:doo Eb4:1:doo Gb4:.25:boo Gb4:.5:ga Gb4:.25:oo
+        Gb4:.5:ga Gb4:.25:boo Gb4:.5:ga Gb4:.25:oo Gb4:.5:ga G4:.5:boo Ab4:.5:ga F4:.5:oo
+        Db4:1:ga Db4:.5:doo Db4:1:doo Eb4:1:doo Gb4:.5:ga Gb4:.5:boo Gb4:.5:ga Gb4:.5:oo Gb4:.5:ga
+        Gb4:.5:boo E4:1:ga F4:1.5:oo Db4:.5:doo Db4:.5:doo Db4:.5:doo Eb4:4.5:doo Ab3:4:ah
+        C4:4:ah Eb4:4:ah Gb4:1.5:ah Gb4:.5:ga Gb4:.5:boo Gb4:.5:ga G4:.5:oo Ab4:.5:ga`,
+      chords: 'Db:2 Gb:2 Ab:4 Db:2 Gb:2 Ab:4 Db:2 Gb:2 Ab:4 Db:2 Gb:2 Ab:4 Ab7:16',
+      // The chiptune (the "ooga booga" Easter egg) plays these as written.
+      bass: `
+        Db2:1 F2:.5 Ab2:.5 Gb2:1 Bb2:.5 Gb2:.5 Ab2:.5 Ab1:.5 C2:.5 Eb2:.5 Ab2:.5 Gb2:.5 F2:.5
+        Eb2:.5 Db2:1 F2:.5 Ab2:.5 Gb2:1 Bb2:.5 Gb2:.5 Ab2:.5 Ab1:.5 C2:.5 Eb2:.5 Ab2:.5 Gb2:.5
+        F2:.5 Eb2:.5 Db2:1 F2:.5 Ab2:.5 Gb2:1 Bb2:.5 Gb2:.5 Ab2:.5 Ab1:.5 C2:.5 Eb2:.5 Ab2:.5
+        Gb2:.5 F2:.5 Eb2:.5 Db2:1 F2:.5 Ab2:.5 Gb2:1 Bb2:.5 Gb2:.5 Ab2:.5 Ab1:.5 C2:.5 Eb2:.5
+        Ab2:.5 Gb2:.5 F2:.5 Eb2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5
+        Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5
+        Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Gb2:.5 F2:.5 Eb2:.5`,
+      drums: { bar: 4, kick: [0, 2, 2.5], snare: [1, 1.5, 3], hat: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5] },
+      // The "aah" build: each voice keeps ringing as the next comes in.
+      chip: { stack: [32, 45.5] },
     },
   ];
 

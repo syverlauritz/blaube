@@ -1,8 +1,9 @@
 // A song from songs.js played like an old game console: the tune on a thin
-// pulse wave (and, where a song has backing voices, a third over it on a
-// square), the chords as a fast arpeggio on a second pulse, a triangle bass
-// limping up each chord, and a noise hi-hat and kick, swung. score() works
-// out the notes (and is tested); play() plays them through Web Audio.
+// pulse wave (and, in a song's build, the voices stacking on a square), the
+// chords as a fast arpeggio on a second pulse, a triangle bass (the song's
+// own line, or root and octave walking home), and noise drums (the song's
+// own pattern, or a plain one). score() works out the notes (and is
+// tested); play() plays them through Web Audio.
 (function (root) {
   'use strict';
 
@@ -10,47 +11,45 @@
   const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
 
   // Every note of every channel, in beats: { ch, t, dur, midi }.
-  // ch: lead, harm, arp, bass, kick, hat.
+  // ch: lead, harm, arp, bass, kick, snare, hat.
   function score(song) {
-    const out = [];
+    const out = [], chip = song.chip || {};
     const mel = C.parseNotes(song.notes), chords = C.parseChords(song.chords);
     // Lead: the tune an octave up (chip leads sit high), a hair short of
     // each next note so repeated notes still tick.
     for (const n of mel) out.push({ ch: 'lead', t: n.t, dur: Math.max(0.1, n.dur - 0.06), midi: n.midi + 12 });
-    // Backing voices: where the song says, a second voice a third over the
-    // tune (the next-but-one note of the key's major scale).
-    if (song.harmony) {
-      const key = C.midi(song.harmony.key + '4') % 12;
-      const scale = [0, 2, 4, 5, 7, 9, 11].map((i) => (key + i) % 12);
-      for (const n of mel) {
-        if (!song.harmony.at.some(([a, b]) => n.t >= a - 1e-6 && n.t < b - 1e-6)) continue;
-        const m = n.midi + 12, deg = scale.indexOf(m % 12);
-        let up;
-        if (deg < 0) up = m + 3; // (off the scale: a minor third)
-        else { up = m + 1; while ((up % 12) !== scale[(deg + 2) % 7]) up++; }
-        out.push({ ch: 'harm', t: n.t, dur: Math.max(0.1, n.dur - 0.06), midi: up });
-      }
+    // A build (the voices coming in one by one): each note of the tune there
+    // keeps ringing until the build ends.
+    if (chip.stack) {
+      const [a, b] = chip.stack;
+      for (const n of mel) if (n.t >= a - 1e-6 && n.t < b - 1e-6) out.push({ ch: 'harm', t: n.t, dur: b - n.t - 0.06, midi: n.midi + 12 });
     }
     for (const c of chords) {
       // The chord's notes stacked from its root around C5, in sixteenths.
       const base = 60 + c.root;
       const tones = c.pcs.map((pc) => base + ((pc - c.root + 12) % 12));
       for (let t = 0, i = 0; t < c.dur - 1e-6; t += 0.25, i++) out.push({ ch: 'arp', t: c.t + t, dur: 0.22, midi: tones[i % tones.length] });
-      // Bass: the limping arpeggio, every two beats "one, two-and": the
-      // root, then the third, then the fifth on the swung "and".
-      const low = 36 + c.root, third = low + ((c.pcs[1] - c.root + 12) % 12), fifth = low + 7;
-      for (let t = 0; t < c.dur - 1e-6; t += 2) {
-        out.push({ ch: 'bass', t: c.t + t, dur: 0.9, midi: low });
-        if (t + 1 < c.dur - 1e-6) {
-          out.push({ ch: 'bass', t: c.t + t + 1, dur: 0.6, midi: third });
-          out.push({ ch: 'bass', t: c.t + t + 5 / 3, dur: 0.3, midi: fifth });
-        }
+      const low = 36 + c.root;
+      if (song.bass) continue; // (the song's own bass line, below)
+      // Rock and roll: root and octave in eighths; a long chord a fourth
+      // under the next one (V going home) walks up the scale into it.
+      const next = chords[chords.indexOf(c) + 1] || chords[0];
+      const walk = c.dur >= 4 && (next.root - c.root + 12) % 12 === 5;
+      for (let t = 0, i = 0; t < c.dur - 1e-6; t += 0.5, i++) {
+        const left = c.dur - t;
+        let m = i % 2 ? low + 12 : low;
+        if (walk && left <= 1.5 + 1e-6) m = low + [4, 2, 0][Math.round(left * 2) - 1];
+        out.push({ ch: 'bass', t: c.t + t, dur: 0.42, midi: m });
       }
     }
+    // A song can bring its own bass line (from a MIDI, say): played as written.
+    if (song.bass) for (const n of C.parseNotes(song.bass)) out.push({ ch: 'bass', t: n.t, dur: Math.max(0.1, n.dur - 0.08), midi: n.midi });
     const beats = mel.reduce((s, n) => s + n.dur, 0);
-    for (let b = 0; b < beats - 1e-6; b++) {
-      if (b % 2 === 0) out.push({ ch: 'kick', t: b, dur: 0.15 });
-      out.push({ ch: 'hat', t: b + 2 / 3, dur: 0.06 }); // (on the swung "and")
+    // Drums: the song's own pattern for a bar (beats into it), or a plain
+    // kick on 1 and 3 with a hi-hat on every "and".
+    const d = song.drums || { bar: 2, kick: [0], snare: [], hat: [0.5] };
+    for (let b = 0; b < beats - 1e-6; b += d.bar) {
+      for (const k of ['kick', 'snare', 'hat']) for (const t of d[k] || []) if (b + t < beats - 1e-6) out.push({ ch: k, t: b + t, dur: k === 'hat' ? 0.06 : k === 'snare' ? 0.12 : 0.15 });
     }
     return out.sort((a, b) => a.t - b.t);
   }
@@ -76,7 +75,7 @@
     return noiseBuf;
   }
 
-  const LEVEL = { lead: 0.2, harm: 0.12, arp: 0.07, bass: 0.26, kick: 0.4, hat: 0.08 };
+  const LEVEL = { lead: 0.2, harm: 0.12, arp: 0.07, bass: 0.26, kick: 0.4, snare: 0.22, hat: 0.07 };
 
   // Plays the song from `at` (seconds on ctx's clock) into `out`. Returns
   // { length (seconds), stop() }.
@@ -102,11 +101,13 @@
         o.connect(g); o.start(t0); o.stop(t1 + 0.02); sources.push(o);
         continue;
       }
-      if (n.ch === 'hat') {
+      if (n.ch === 'hat' || n.ch === 'snare') {
+        // Noise: a hi-hat high and short, a snare lower and fuller.
         const s = ctx.createBufferSource(), hp = ctx.createBiquadFilter();
         s.buffer = noise(ctx);
-        hp.type = 'highpass'; hp.frequency.value = 7000;
-        g.gain.setValueAtTime(LEVEL.hat, t0);
+        if (n.ch === 'hat') { hp.type = 'highpass'; hp.frequency.value = 7000; }
+        else { hp.type = 'bandpass'; hp.frequency.value = 1800; hp.Q.value = 0.6; }
+        g.gain.setValueAtTime(LEVEL[n.ch], t0);
         g.gain.exponentialRampToValueAtTime(0.001, t1);
         s.connect(hp).connect(g); s.start(t0); s.stop(t1 + 0.02); sources.push(s);
         continue;
