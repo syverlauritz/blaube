@@ -3418,6 +3418,8 @@ app.whenReady().then(async () => {
     inbox.add(from, { who: 'note', text: `Sent to ${shownOf(b).full}` });
     if (win) win.webContents.send('nod', to);
   });
+  // The Easter egg: "ooga booga" typed in a talk box plays the chiptune.
+  ipcMain.on('talk-ooga-booga', () => send('chiptune:ooga-booga'));
   ipcMain.on('talk-send', (_e, id, text) => {
     if (!id || !isOpen(id) || !tracker.sessions.has(id) || id.startsWith('demo-')) return;
     sendMessage(id, text);

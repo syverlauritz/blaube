@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld('blaubeTalk', {
   dark: (on) => ipcRenderer.send('talk-dark', on),
   side: (mode) => ipcRenderer.send('talk-side', mode), // (its git and tools panel: less, more or off)
   send: (id, text) => ipcRenderer.send('talk-send', id, text),
+  oogaBooga: () => ipcRenderer.send('talk-ooga-booga'), // (the Easter egg)
   paste: (id, bytes, type) => ipcRenderer.invoke('talk-paste', id, bytes, type),
   pathOf: (file) => { try { return webUtils.getPathForFile(file); } catch { return ''; } },
   hub: () => ipcRenderer.invoke('talk-hub'),

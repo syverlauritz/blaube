@@ -272,6 +272,38 @@
         D4:.5:oo C4:1:- E4:.5:- D4:2:- A3:.5:- C4:1:- E4:.5:- E4:2.5:-`,
       chords: 'C:4 Bm7:2 E7:2 Am:3 G:1 F:2 G:2 C:3 G:1 Am:2 D:2 F:1 C:3 C:4 Bm7:2 E7:2 Am:3 G:1 F:2 G:2 C:3 G:1 Am:2 D:2 F:1 C:3',
     },
+    {
+      id: 'ooga-booga',
+      title: 'Ooga Booga by Boggy',
+      bpm: 128,
+      // A well-known 1960s rock and roll song, still in copyright, under a
+      // made-up name (it's a surprise). A loop of about 22 seconds: the calls
+      // and answers twice, then the "aah" build, which walks back into the
+      // top. Notes, timing, bass and drums from a MIDI (bitmidi.com/uploads/
+      // 106100.mid: its melody, horn answers, fretless bass and drum kit),
+      // moved down a semitone from D to Db. The calls are "oo ga boo ga", the
+      // answers "doo".
+      notes: `
+        F4:1:oo Db4:1:ga Db4:.5:doo Db4:.5:doo Db4:.5:doo Eb4:1:doo Eb4:1.5:doo Gb4:1:ga Gb4:1:oo
+        E4:.5:ga F4:1.5:boo Db4:.5:doo Db4:1:doo Eb4:1:doo Gb4:.25:boo Gb4:.5:ga Gb4:.25:oo
+        Gb4:.5:ga Gb4:.25:boo Gb4:.5:ga Gb4:.25:oo Gb4:.5:ga G4:.5:boo Ab4:.5:ga F4:.5:oo
+        Db4:1:ga Db4:.5:doo Db4:1:doo Eb4:1:doo Gb4:.5:ga Gb4:.5:boo Gb4:.5:ga Gb4:.5:oo Gb4:.5:ga
+        Gb4:.5:boo E4:1:ga F4:1.5:oo Db4:.5:doo Db4:.5:doo Db4:.5:doo Eb4:4.5:doo Ab3:4:ah
+        C4:4:ah Eb4:4:ah Gb4:1.5:ah Gb4:.5:ga Gb4:.5:boo Gb4:.5:ga G4:.5:oo Ab4:.5:ga`,
+      chords: 'Db:2 Gb:2 Ab:4 Db:2 Gb:2 Ab:4 Db:2 Gb:2 Ab:4 Db:2 Gb:2 Ab:4 Ab7:16',
+      // The chiptune (the "ooga booga" Easter egg) plays these as written.
+      bass: `
+        Db2:1 F2:.5 Ab2:.5 Gb2:1 Bb2:.5 Gb2:.5 Ab2:.5 Ab1:.5 C2:.5 Eb2:.5 Ab2:.5 Gb2:.5 F2:.5
+        Eb2:.5 Db2:1 F2:.5 Ab2:.5 Gb2:1 Bb2:.5 Gb2:.5 Ab2:.5 Ab1:.5 C2:.5 Eb2:.5 Ab2:.5 Gb2:.5
+        F2:.5 Eb2:.5 Db2:1 F2:.5 Ab2:.5 Gb2:1 Bb2:.5 Gb2:.5 Ab2:.5 Ab1:.5 C2:.5 Eb2:.5 Ab2:.5
+        Gb2:.5 F2:.5 Eb2:.5 Db2:1 F2:.5 Ab2:.5 Gb2:1 Bb2:.5 Gb2:.5 Ab2:.5 Ab1:.5 C2:.5 Eb2:.5
+        Ab2:.5 Gb2:.5 F2:.5 Eb2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5
+        Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5
+        Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Ab2:.5 Gb2:.5 F2:.5 Eb2:.5`,
+      drums: { bar: 4, kick: [0, 2, 2.5], snare: [1, 1.5, 3], hat: [0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5] },
+      // The "aah" build: each voice keeps ringing as the next comes in.
+      chip: { stack: [32, 45.5] },
+    },
   ];
 
   const api = { SONGS };
