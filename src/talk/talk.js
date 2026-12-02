@@ -2676,6 +2676,8 @@
     }
     suggAsked++; drawSuggest([]); // (one still on its way stays away too)
     const typed = text.value.trim();
+    // The Easter egg: "ooga booga" isn't sent anywhere; it starts the chiptune.
+    if (!files.length && /^ooga[\s-]*booga[!.]*$/i.test(typed) && api.oogaBooga) { text.value = ''; fit(); if (current) drafts.delete(current.id); api.oogaBooga(); return; }
     if ((!typed && !files.length) || !current || current.demo) return;
     // Pasted or dropped files go along as paths Claude can open.
     const v = files.length ? `${typed}${typed ? '\n\n' : ''}${files.length === 1 ? 'Attached file' : 'Attached files'} (open with your Read tool): ${files.map((f) => f.path).join(', ')}` : typed;

@@ -233,12 +233,27 @@
       choir = { singers, start: time + 0.8, until: time + 0.8 + length + 0.3, beat: 60 / song.bpm, lastBeat: -1 };
     } catch (e) { stopChoir(); }
   }
+  // The Easter egg (type "ooga booga" in a talk box): the same song played
+  // like an old game console (shared/chiptune.js) while everyone bops to it.
+  function startChiptune(id) {
+    const song = BlaubeSongs.SONGS.find((s) => s.id === id);
+    stopChoir();
+    const dancers = [...buddies.values()].filter((b) => !b.dying && !b.removed);
+    if (!song || CFG.voice === 'Off') return;
+    try {
+      ensureAudio();
+      const chip = BlaubeChiptune.play(audio.ctx, song, { at: audio.ctx.currentTime + 0.3, out: audio.out, volume: CFG.voiceVolume * CFG.singVolume });
+      for (const b of dancers) b.singing = 'chip';
+      choir = { singers: dancers, chip, start: time + 0.3, until: time + 0.3 + chip.length + 0.3, beat: 60 / song.bpm, lastBeat: -1 };
+    } catch (e) { stopChoir(); }
+  }
   function stopChoir() {
     if (!choir) return;
+    if (choir.chip) choir.chip.stop();
     for (const b of choir.singers) {
-      if (b.singing && b.speech) b.speech.line.stop();
+      if (b.singing && b.singing !== 'chip' && b.speech) b.speech.line.stop();
       // The song is over: no mouth still miming it, and giggles are free again.
-      if (b.singing) { b.speech = null; b.mouth = null; }
+      if (b.singing && b.singing !== 'chip') { b.speech = null; b.mouth = null; }
       b.singing = null;
     }
     choir = null;
@@ -7616,6 +7631,7 @@
 
   api.onCommand((cmd) => {
     if (cmd.startsWith('choir:')) startChoir(cmd.slice(6));
+    else if (cmd.startsWith('chiptune:')) startChiptune(cmd.slice(9));
     else if (cmd === 'choir-stop') stopChoir();
     else if (cmd === 'come-here') {
       for (const b of buddies.values()) b.body.teleport(W / 2 + (Math.random() - 0.5) * 200, H / 3);
