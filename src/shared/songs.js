@@ -278,24 +278,26 @@
       bpm: 168,
       // A well-known 1968 pop song, still in copyright, under a made-up name
       // (it's a surprise). Notes and timing from a letter-note transcription
-      // (pianoletternotes.blogspot.com, 2021), its right hand, in Bb like the
-      // recording, a good bit quicker, an octave down in the sung octave: the first verse,
-      // then the chorus twice. Chords picked under the tune by ear from the
-      // notes. The verse is "doo", the chorus "oo ga boo ga" and "la".
+      // (pianoletternotes.blogspot.com, 2021), its right hand, in A (the page
+      // is in Bb), an octave down in the sung octave: the first verse, then
+      // the chorus twice. It swings: the eighths are thirds of a beat. Chords
+      // fitted under the tune. The verse is "doo", the chorus "oo ga boo ga"
+      // and "la".
       notes: `
-        D4:.5:doo D4:.5:doo D4:.5:doo D4:.5:doo D4:.5:doo D4:.5:doo C4:.5:doo Bb3:.5:doo A3:.5:doo
-        C4:1:doo C4:2:doo Eb4:1:doo Eb4:.5:doo Eb4:.5:doo Eb4:.5:doo Eb4:.5:doo Eb4:.5:doo
-        D4:.5:doo C4:.5:doo Bb3:3.5:doo F4:1:doo F4:.5:doo F4:.5:doo F4:.5:doo F4:.5:doo F4:.5:doo
-        Eb4:.5:doo D4:.5:doo Eb4:.5:doo F4:1:doo G4:1:doo G4:.5:doo F4:.5:doo Eb4:.5:doo D4:.5:doo
-        D4:.5:doo Eb4:.5:doo D4:.5:doo C4:.5:doo Eb4:.5:doo D4:.5:doo C4:.5:doo Bb3:2.5:doo
-        Bb3:.5:oo D4:.5:ga F4:1:boo Bb3:.5:ga D4:.5:oo F4:1:ga Bb3:.5:boo D4:.5:ga F4:2:oo
-        Bb4:2:boo F4:1:la Eb4:.5:la D4:.5:la Eb4:.5:la D4:.5:la C4:1:la Bb3:3:la Bb3:.5:oo
-        D4:.5:ga F4:1:boo Bb3:.5:ga D4:.5:oo F4:1:ga Bb3:.5:boo D4:.5:ga F4:2:oo Bb4:2:boo
-        F4:1:la Eb4:.5:la D4:.5:la Eb4:.5:la D4:.5:la C4:1:la Bb3:4.5:la`,
-      // The chorus (in beats), where the chiptune adds a harmony a third
-      // over the tune, in the key.
-      chorus: { from: 30.5, to: 64, key: 'Bb' },
-      chords: 'Bb:4 F:4 F7:4 Bb:4 Bb7:4 Eb:4 Bb:2 F:2 Bb:4 Bb:4 Gm:4 Eb:2 F:2 Bb:4 Bb:4 Gm:4 Eb:2 F:2 Bb:4',
+        C#4:.667:doo C#4:.333:doo C#4:.667:doo C#4:.333:doo C#4:.667:doo C#4:.333:doo B3:.667:doo
+        A3:.333:doo G#3:.667:doo B3:1:doo B3:2:doo D4:1:doo D4:.333:doo D4:.667:doo D4:.333:doo
+        D4:.667:doo D4:.333:doo C#4:.667:doo B3:.333:doo A3:3.667:doo E4:1:doo E4:.333:doo
+        E4:.667:doo E4:.333:doo E4:.667:doo E4:.333:doo D4:.667:doo C#4:.333:doo D4:.667:doo
+        E4:1:doo F#4:1:doo F#4:.333:doo E4:.667:doo D4:.333:doo C#4:.667:doo C#4:.333:doo
+        D4:.667:doo C#4:.333:doo B3:.667:doo D4:.333:doo C#4:.667:doo B3:.333:doo A3:2.667:doo
+        A3:.333:oo C#4:.667:ga E4:1:boo A3:.333:ga C#4:.667:oo E4:1:ga A3:.333:boo C#4:.667:ga
+        E4:2:oo A4:2:boo E4:1:la D4:.333:la C#4:.667:la D4:.333:la C#4:.667:la B3:1:la A3:3:la
+        A3:.333:oo C#4:.667:ga E4:1:boo A3:.333:ga C#4:.667:oo E4:1:ga A3:.333:boo C#4:.667:ga
+        E4:2:oo A4:2:boo E4:1:la D4:.333:la C#4:.667:la D4:.333:la C#4:.667:la B3:1:la A3:4.333:la`,
+      // Where backing voices sing "la" a third over the tune (the chiptune
+      // plays them), in beats, and the key their thirds are in.
+      harmony: { key: 'A', at: [[39.6, 46.5], [55.6, 64]] },
+      chords: 'A:4 E:4 E7:4 A:4 A7:4 D:4 A:2 E:2 A:4 A:4 F#m:4 D:2 E:2 A:4 A:4 F#m:4 D:2 E:2 A:4',
     },
   ];
 

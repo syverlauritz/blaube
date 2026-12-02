@@ -1,8 +1,8 @@
 // A song from songs.js played like an old game console: the tune on a thin
-// pulse wave (and, in a song's chorus, a harmony a third over it on a square), the chords as a fast arpeggio on a second pulse, a triangle
-// bass bouncing between the root and its octave, and a noise hi-hat and
-// kick on the beats. score() works out the notes (and is tested); play()
-// plays them through Web Audio.
+// pulse wave (and, where a song has backing voices, a third over it on a
+// square), the chords as a fast arpeggio on a second pulse, a triangle bass
+// limping up each chord, and a noise hi-hat and kick, swung. score() works
+// out the notes (and is tested); play() plays them through Web Audio.
 (function (root) {
   'use strict';
 
@@ -17,13 +17,13 @@
     // Lead: the tune an octave up (chip leads sit high), a hair short of
     // each next note so repeated notes still tick.
     for (const n of mel) out.push({ ch: 'lead', t: n.t, dur: Math.max(0.1, n.dur - 0.06), midi: n.midi + 12 });
-    // In the chorus, a second voice a third over the tune (the next-but-one
-    // note of the key's major scale), like backing singers.
-    if (song.chorus) {
-      const key = C.midi(song.chorus.key + '4') % 12;
+    // Backing voices: where the song says, a second voice a third over the
+    // tune (the next-but-one note of the key's major scale).
+    if (song.harmony) {
+      const key = C.midi(song.harmony.key + '4') % 12;
       const scale = [0, 2, 4, 5, 7, 9, 11].map((i) => (key + i) % 12);
       for (const n of mel) {
-        if (n.t < song.chorus.from - 1e-6 || n.t >= song.chorus.to - 1e-6) continue;
+        if (!song.harmony.at.some(([a, b]) => n.t >= a - 1e-6 && n.t < b - 1e-6)) continue;
         const m = n.midi + 12, deg = scale.indexOf(m % 12);
         let up;
         if (deg < 0) up = m + 3; // (off the scale: a minor third)
@@ -36,14 +36,21 @@
       const base = 60 + c.root;
       const tones = c.pcs.map((pc) => base + ((pc - c.root + 12) % 12));
       for (let t = 0, i = 0; t < c.dur - 1e-6; t += 0.25, i++) out.push({ ch: 'arp', t: c.t + t, dur: 0.22, midi: tones[i % tones.length] });
-      // Bass: root, octave, root, octave in eighths (the ska bounce).
-      const low = 36 + c.root;
-      for (let t = 0, i = 0; t < c.dur - 1e-6; t += 0.5, i++) out.push({ ch: 'bass', t: c.t + t, dur: 0.42, midi: i % 2 ? low + 12 : low });
+      // Bass: the limping arpeggio, every two beats "one, two-and": the
+      // root, then the third, then the fifth on the swung "and".
+      const low = 36 + c.root, third = low + ((c.pcs[1] - c.root + 12) % 12), fifth = low + 7;
+      for (let t = 0; t < c.dur - 1e-6; t += 2) {
+        out.push({ ch: 'bass', t: c.t + t, dur: 0.9, midi: low });
+        if (t + 1 < c.dur - 1e-6) {
+          out.push({ ch: 'bass', t: c.t + t + 1, dur: 0.6, midi: third });
+          out.push({ ch: 'bass', t: c.t + t + 5 / 3, dur: 0.3, midi: fifth });
+        }
+      }
     }
     const beats = mel.reduce((s, n) => s + n.dur, 0);
     for (let b = 0; b < beats - 1e-6; b++) {
       if (b % 2 === 0) out.push({ ch: 'kick', t: b, dur: 0.15 });
-      out.push({ ch: 'hat', t: b + 0.5, dur: 0.06 });
+      out.push({ ch: 'hat', t: b + 2 / 3, dur: 0.06 }); // (on the swung "and")
     }
     return out.sort((a, b) => a.t - b.t);
   }
