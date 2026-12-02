@@ -75,7 +75,7 @@
     return noiseBuf;
   }
 
-  const LEVEL = { lead: 0.2, harm: 0.12, arp: 0.07, bass: 0.26, kick: 0.4, snare: 0.22, hat: 0.07 };
+  const LEVEL = { lead: 0.16, harm: 0.1, arp: 0.07, bass: 0.26, kick: 0.4, snare: 0.28, hat: 0.07 };
 
   // Plays the song from `at` (seconds on ctx's clock) into `out`. Returns
   // { length (seconds), stop() }.
